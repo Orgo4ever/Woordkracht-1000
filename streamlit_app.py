@@ -19,7 +19,7 @@ from browser_progress import browser_storage, decode_browser_value, recover_pref
 from free_practice import SOURCES, make_deck, practice_candidates, shuffle_deck
 
 from vocab_core import (
-    add_custom_word, all_words, counts, due_words, fresh_progress, json_backup,
+    add_custom_word, all_words, card_sides, counts, due_words, fresh_progress, json_backup,
     load_bank, load_progress, mark_familiar_batch, mark_known, new_words,
     next_word, normalize, plus_days, rate, session, skip, status,
     today, verified, visible_words,
@@ -211,16 +211,26 @@ def tts(dutch: str) -> None:
 
 
 def face(word: dict, revealed: bool, mode: str) -> None:
-    front = escape(word["en"])
-    dutch = escape(word["nl"])
+    prompt, answer = card_sides(word, mode)
+    front = escape(prompt)
+    back = escape(answer)
+    dutch_first = mode in ("flash", "practice")
+
     if not revealed:
-        st.markdown(f'<div class="study-face"><div class="prompt">TRANSLATE THIS INTO DUTCH</div><div class="word">{front}</div><div class="sub">Think of the Dutch word, then flip.</div></div>', unsafe_allow_html=True)
+        label = "WHAT DOES THIS MEAN IN ENGLISH?" if dutch_first else "TRANSLATE THIS INTO DUTCH"
+        hint = "Think of the English meaning, then flip." if dutch_first else "Think of the Dutch word, then flip."
+        st.markdown(f'<div class="study-face"><div class="prompt">{label}</div><div class="word">{front}</div><div class="sub">{hint}</div></div>', unsafe_allow_html=True)
+        if dutch_first:
+            tts(word["nl"])
     else:
         ex_nl = escape(word.get("example_nl", ""))
         ex_en = escape(word.get("example_en", ""))
         example = f'<div class="example">{ex_nl}</div><div class="translation">{ex_en}</div>' if ex_nl else ""
-        st.markdown(f'<div class="study-face"><div class="prompt">DUTCH ANSWER</div><div class="word">{dutch}</div><div class="sub">{front}</div>{example}</div>', unsafe_allow_html=True)
-        tts(word["nl"])
+        label = "ENGLISH MEANING" if dutch_first else "DUTCH ANSWER"
+        st.markdown(f'<div class="study-face"><div class="prompt">{label}</div><div class="word">{back}</div><div class="sub">{front}</div>{example}</div>', unsafe_allow_html=True)
+        if not dutch_first:
+            tts(word["nl"])
+
 
 
 def clear_card() -> None:
