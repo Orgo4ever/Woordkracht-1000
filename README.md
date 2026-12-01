@@ -19,7 +19,7 @@ The repository offers **two independent interfaces** that use the same word bank
 
 ### Flashcard-first features
 
-- **Flip cards**: English → Dutch, reveal, browser pronunciation, bilingual example when available, then rate **Again / Hard / Good / Easy**.
+- **Flip cards**: Dutch → English in Study, Review, and Free Practice; hear Dutch pronunciation on the front, then reveal the English meaning (and example when available). Scheduled Study/Review cards can still be rated **Again / Hard / Good / Easy**.
 - **Typed recall**: type the Dutch word (with `de` or `het` where applicable), check without revealing, and receive stricter mastery credit.
 - **Review queue**: due words first, with intervals based on ratings; daily new-word target defaults to 35.
 - **Free Practice / Vrij oefenen**: create a repeatable deck of any size from previously encountered, difficult (last rated Again/Hard), or all eligible words; move backward/forward, flip cards, restart, and shuffle. Next wraps to the beginning instead of ending.
@@ -27,6 +27,8 @@ The repository offers **two independent interfaces** that use the same word bank
 - **Placement / library**: familiar-word checklist, search and filter, skip easy words, and add words you needed in conversation.
 - **Dashboard**: seven-day study activity, topic coverage, introduced and verified counts.
 - **Progress import/export**: reads the exact same version-1 JSON backup format as GitHub Pages. Use Pages → Settings → Download progress backup, then import in the Streamlit app.
+
+**Direction:** Flashcards now test Dutch comprehension (Dutch → English). **Typed recall is intentionally unchanged (English → Dutch)** because verified mastery measures your ability to actively produce Dutch. This is a display-only change and does not reset or migrate existing study progress.
 
 **Mastery distinction:** rating a flashcard Good/Easy schedules spaced review but does *not* claim verified production. A word becomes **Verified** only after two correct **typed** English→Dutch recalls on different dates. This rule is shared with the original app.
 
