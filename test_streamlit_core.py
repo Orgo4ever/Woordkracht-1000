@@ -7,7 +7,7 @@ from pathlib import Path
 from vocab_core import (load_bank, fresh_progress, load_progress, json_backup,
                         visible_words, due_words, new_words, counts, rate, verified,
                         mark_known, mark_familiar_batch, skip, add_custom_word, next_word,
-                        normalize)
+                        normalize, card_sides)
 
 
 class TestStreamlitVocabulary(unittest.TestCase):
@@ -26,6 +26,16 @@ class TestStreamlitVocabulary(unittest.TestCase):
         self.assertNotIn('ik', [w['nl'] for w in self.pool])
         self.p['settings']['includeA1'] = True
         self.assertEqual(len(visible_words(self.words, self.a1, self.p)), 1000)
+
+    def test_dutch_first_flashcards_and_english_first_typed_recall(self):
+        word = self.pool[0]
+        before = deepcopy(self.p)
+        self.assertEqual(card_sides(word, "flash"), (word["nl"], word["en"]))
+        self.assertEqual(card_sides(word, "practice"), (word["nl"], word["en"]))
+        self.assertEqual(card_sides(word, "typed"), (word["en"], word["nl"]))
+        self.assertEqual(self.p, before)
+        with self.assertRaises(ValueError):
+            card_sides(word, "invalid")
 
     def test_flashcards_schedule_but_never_verify(self):
         word = self.pool[0]
