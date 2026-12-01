@@ -33,6 +33,19 @@ def normalize(text: str) -> str:
     return " ".join(txt.split())
 
 
+def card_sides(word: dict, mode: str) -> tuple[str, str]:
+    """Choose the visible prompt and revealed answer without modifying progress.
+
+    Flashcards and Free Practice test Dutch comprehension (Dutch to English).
+    Typed recall deliberately remains English to Dutch for production mastery.
+    """
+    if mode in ("flash", "practice"):
+        return word["nl"], word["en"]
+    if mode == "typed":
+        return word["en"], word["nl"]
+    raise ValueError(f"Unknown card display mode: {mode}")
+
+
 def load_bank(folder: Path = ROOT) -> tuple[list[dict], set[str]]:
     words = json.loads((folder / "words.json").read_text(encoding="utf-8"))
     excluded = json.loads((folder / "a1-words.json").read_text(encoding="utf-8"))["excluded"]
